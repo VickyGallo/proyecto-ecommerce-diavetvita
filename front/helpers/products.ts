@@ -1,3 +1,13 @@
+export interface IProduct {
+  name: string;
+  description: string;
+  price: number;
+  stock: number;
+  image: string;
+  categoryId: number;
+}
+
+
 export const products: IProduct[] = [
   {
     "name": "Galletas de Arroz Integral Sin Azúcar",
@@ -119,4 +129,4 @@ export const products: IProduct[] = [
     "image": "https://example.com/gelatina-light.jpg",
     "categoryId": 15
   }
-]
+];

@@ -1,12 +1,12 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
     domains: [
-      'placehold.co',
       'ik.imagekit.io',
+      'example.com',
+      'placehold.co'
     ],
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;

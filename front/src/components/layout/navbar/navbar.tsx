@@ -1,41 +1,37 @@
-"use client"; // Esta directiva es crucial para que el componente se renderice en el cliente
+"use client"; // sirve p/ convertir el arch. en un componente de REACT puro, p/ poder usar hooks (useState, etc) 
 
 import React, { useState } from 'react';
-// Importaciones estándar de react-icons
 import { FaSearch, FaShoppingCart, FaFacebookF, FaInstagram, FaBars, FaTimes } from 'react-icons/fa';
-import { TbPencilHeart } from "react-icons/tb"; // Icono relacionado con la diabetes
-import NavItem from './nav-item'; // Importa el nuevo componente NavItem
+import { TbPencilHeart } from "react-icons/tb"; 
+import NavItem from './nav-item'; 
+
 
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Función para alternar el menú móvil
+  // Función para vista del celu
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
   return (
     <nav className="bg-white shadow-sm font-['Lato']">
-      {/* Barra superior de información y redes sociales */}
       <div className="bg-primary-100 py-2 text-sm border-b border-primary-200">
         <div className="container mx-auto px-4 flex justify-between items-center">
-          {/* Enlaces de cuenta - Aquí aún usamos <a> porque no son navegación interna de la app,
-              o si lo fueran, deberían ser NavItem también */}
+          {/* En estos casos uso <a> porque no son navegación interna de la app,
+              son los enlases de las redes sociales (externos a la app) */}
           <div className="flex space-x-4">
             <a href="#" className="text-primary-700 hover:text-[#DAA03D] transition-colors duration-200">Crear cuenta</a>
             <span className="text-primary-400">|</span>
             <a href="#" className="text-primary-700 hover:text-[#DAA03D] transition-colors duration-200">Iniciar sesión</a>
           </div>
-          {/* Iconos de redes sociales y búsqueda/carrito para desktop */}
           <div className="hidden md:flex items-center space-x-6">
-            {/* ¡Cambiado a NavItem para Buscar! Asumiendo que /buscar es una página interna */}
             <NavItem href="/buscar" label={
               <>
                 <FaSearch className="inline-block mr-1" />
                 <span>Buscar</span>
               </>
             } />
-            {/* ¡Cambiado a NavItem para Carrito! Asumiendo que /carrito es una página interna */}
             <NavItem href="/carrito" label={
               <>
                 <FaShoppingCart className="inline-block mr-1" />
@@ -55,8 +51,8 @@ const Navbar: React.FC = () => {
 
       <div className="container mx-auto px-4 py-4 flex items-center justify-between relative">
         <div className="flex items-center space-x-2">
-          <TbPencilHeart className="text-[#1a2b32] text-4xl" />
-          <span className="text-[#1a2b32] text-3xl font-bold font-['Source Code Pro']">DIABETVITA</span>
+          <TbPencilHeart className="text-[#3d160b] text-4xl" />
+          <span className="text-[#3d160b] text-3xl font-bold font-['Source Code Pro']">DIABETVITA</span>
         </div>
 
         <div className="flex items-center space-x-4 md:hidden">

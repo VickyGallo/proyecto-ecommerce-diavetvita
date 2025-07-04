@@ -1,13 +1,54 @@
-import React from 'react';
-import Link from 'next/link'; 
-import ImageHero from '../../components/ImageHero'; 
+"use client";
 
-const Card: React.FC<{ title: string; description: string }> = ({ title, description }) => {
+import React from 'react';
+import Image from 'next/image';
+import ImageHero from '../../components/ImageHero';
+import { products, IProduct } from '../../../helpers/products';
+
+interface CardProps {
+  product: IProduct;
+}
+
+const Card: React.FC<CardProps> = ({ product }) => {
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 m-4">
-      <h3 className="text-xl font-semibold mb-2">{title}</h3>
-      <p className="text-gray-700">{description}</p>
+    <div className="bg-white rounded-lg shadow-xl p-6 m-4 w-72 flex flex-col items-center text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+      <Image
+        src={product.image}
+        alt={product.name}
+        width={180}
+        height={180}
+        className="rounded-full mb-4 object-cover border-4 border-primary-300" 
+        onError={(e) => {
+          // Placeholder si la imagen falla
+          e.currentTarget.src = 'https://placehold.co/180x180/e0e0e0/ffffff?text=Producto';
+        }}
+      />
+      <h3 className="text-2xl font-bold mb-2 text-primary-800">{product.name}</h3>
+      <p className="text-gray-600 text-base mb-3 leading-tight">{product.description}</p>
+      <p className="text-primary-600 font-extrabold text-2xl mb-4">${product.price}</p>
+      <button className="mt-auto bg-primary-500 hover:bg-primary-600 text-white font-semibold py-3 px-6 rounded-full transition duration-300 ease-in-out shadow-lg hover:shadow-xl">
+        Ver Producto
+      </button>
     </div>
+  );
+};
+
+
+interface SectionProps {
+  children: React.ReactNode;
+  title?: string;
+}
+
+const Section: React.FC<SectionProps> = ({ children, title }) => {
+  return (
+    <section className="my-12 px-4">
+      {title && <h2 className="text-4xl font-extrabold text-center text-primary-800 mb-10 tracking-wide">
+        {title}
+      </h2>}
+      <div className="flex flex-wrap justify-center gap-8">
+        {children}
+      </div>
+    </section>
   );
 };
 
@@ -34,45 +75,16 @@ const Home: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-100 font-sans">
-  
+    <div className="min-h-screen bg-primary-100 font-sans">
       <main className="container mx-auto py-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-6 text-center">Hola soy el Home</h1>
-
         <ImageHero images={heroImages} />
-        <div className="flex flex-wrap justify-center mt-8">
-          <Card title="Card 1" description="This is Card 1" />
-          <Card title="Card 2" description="This is Card 2" />
-        </div>
-      </main>
 
-      <footer className="bg-gray-800 text-white p-6 text-center mt-8">
-        <p>© 2025 Diabetvita</p>
-        <nav className="mt-2">
-          <ul className="flex justify-center space-x-4">
-            <li>
-              <Link href="/" className="hover:underline">
-                INICIO
-              </Link>
-            </li>
-            <li>
-              <Link href="/productos" className="hover:underline">
-                PRODUCTOS
-              </Link>
-            </li>
-            <li>
-              <Link href="/recetas" className="hover:underline">
-                RECETAS
-              </Link>
-            </li>
-            <li>
-              <Link href="/contacto" className="hover:underline">
-                CONTACTO
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </footer>
+        <Section title="Productos Destacados">
+          {products.map((product) => (
+            <Card key={product.categoryId} product={product} />
+          ))}
+        </Section>
+      </main>
     </div>
   );
 };

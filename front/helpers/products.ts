@@ -7,15 +7,134 @@ export interface IProduct {
   categoryId: number;
 }
 
-
 export const products: IProduct[] = [
+  {
+    "name": "Glucómetro SmartCheck",
+    "description": "Controla tu glucosa con precisión y facilidad usando el Glucómetro SmartCheck, con conexión Bluetooth y lecturas rápidas en 5 segundos.",
+    "price": 59000,
+    "stock": 25,
+    "image": "https://i.imgur.com/b8dK7Dd.png",
+    "categoryId": 1
+  },
+  {
+    "name": "Insulin Pen Cooler",
+    "description": "Mantén tu insulina fresca en todo momento con este estuche refrigerante portátil, ideal para viajes y jornadas largas fuera de casa.",
+    "price": 34000,
+    "stock": 15,
+    "image": "https://i.imgur.com/Jkfpj0D.png",
+    "categoryId": 1
+  },
+  {
+    "name": "Stevia Natural 100 sobres",
+    "description": "Endulzante natural sin calorías, ideal para personas con diabetes. Presentación en caja con 100 sobres individuales.",
+    "price": 6000,
+    "stock": 80,
+    "image": "https://i.imgur.com/jwB57ct.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Galletas sin azúcar Vainilla",
+    "description": "Crujientes y deliciosas galletas sabor vainilla sin azúcar, con bajo índice glucémico.",
+    "price": 4000,
+    "stock": 60,
+    "image": "https://i.imgur.com/RbJW2mK.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Pan integral bajo en carbohidratos",
+    "description": "Pan artesanal con semillas y fibra, especialmente formulado para mantener estables los niveles de glucosa.",
+    "price": 5000,
+    "stock": 30,
+    "image": "https://i.imgur.com/HYhOGmR.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Zapatillas Diabéticas Confort",
+    "description": "Zapatillas ergonómicas con interior sin costuras, suela antideslizante y materiales respirables, ideales para pies sensibles.",
+    "price": 45000,
+    "stock": 20,
+    "image": "https://i.imgur.com/xFyDSnJ.png",
+    "categoryId": 3
+  },
+  {
+    "name": "Medias para pies diabéticos",
+    "description": "Sin costuras, con tejido suave y sin presión. Mejora la circulación y protege de rozaduras.",
+    "price": 12000,
+    "stock": 50,
+    "image": "https://i.imgur.com/R6C3FAq.png",
+    "categoryId": 3
+  },
+  {
+    "name": "Balanza digital de cocina",
+    "description": "Controlá tus porciones con precisión usando esta balanza digital con pantalla retroiluminada y función de tara.",
+    "price": 18000,
+    "stock": 40,
+    "image": "https://i.imgur.com/N0Aa5MC.png",
+    "categoryId": 4
+  },
+  {
+    "name": "Pasta de trigo integral sin azúcar",
+    "description": "Pasta 100% integral sin aditivos ni azúcar añadida, ideal para mantener el control glucémico.",
+    "price": 3500,
+    "stock": 75,
+    "image": "https://i.imgur.com/8Z7wMka.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Jugo sin azúcar sabor Naranja",
+    "description": "Bebida refrescante con sabor natural a naranja y sin azúcar añadida. Fuente de vitamina C.",
+    "price": 250,
+    "stock": 90,
+    "image": "https://i.imgur.com/3eJsnOb.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Barritas de cereal sin azúcar",
+    "description": "Barritas saludables ricas en fibra, sin azúcar, con semillas y frutos secos. Snack ideal para diabéticos.",
+    "price": 450,
+    "stock": 55,
+    "image": "https://i.imgur.com/h1JSuXx.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Set de jeringas para insulina",
+    "description": "Paquete de 100 jeringas estériles de un solo uso, con aguja fina y segura para uso diario.",
+    "price": 150000,
+    "stock": 100,
+    "image": "https://i.imgur.com/DoUNtLb.png",
+    "categoryId": 1
+  },
+  {
+    "name": "Chocolate sin azúcar 70% cacao",
+    "description": "Chocolate amargo premium sin azúcar añadido, apto para diabéticos y amantes del cacao puro.",
+    "price": 8600,
+    "stock": 40,
+    "image": "https://i.imgur.com/FtZZlwU.png",
+    "categoryId": 2
+  },
+  {
+    "name": "Toallas húmedas para cuidado del pie",
+    "description": "Toallas antibacteriales especiales para la higiene de pies con piel sensible y propensa a lesiones.",
+    "price": 7800,
+    "stock": 45,
+    "image": "https://i.imgur.com/IyJq2Jm.png",
+    "categoryId": 3
+  },
+  {
+    "name": "Libro: Cocina para Diabéticos",
+    "description": "Recetario ilustrado con más de 100 platos saludables, sin azúcar y con control de carbohidratos.",
+    "price": 22900,
+    "stock": 35,
+    "image": "https://i.imgur.com/kfEVoJW.png",
+    "categoryId": 4
+  },
   {
     "name": "Galletas de Arroz Integral Sin Azúcar",
     "description": "Galletas crujientes de arroz integral, sin azúcar añadido, ideales para desayunos o meriendas. Apto para diabéticos.",
     "price": 1200,
     "stock": 50,
-    "image": "https://example.com/galletas-arroz.jpg",
-    "categoryId": 1
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Galletas+Arroz", // Reemplazado
+    "categoryId": 2
   },
   {
     "name": "Stevia Natural en Sobres",
@@ -30,103 +149,103 @@ export const products: IProduct[] = [
     "description": "Harina baja en carbohidratos, ideal para repostería diabética. Envase de 500g.",
     "price": 3500,
     "stock": 25,
-    "image": "https://example.com/harina-almendras.jpg",
-    "categoryId": 3
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Harina+Almendras", // Reemplazado
+    "categoryId": 2
   },
   {
     "name": "Barra de Chocolate Amargo 85% Cacao",
     "description": "Chocolate amargo sin azúcar añadido, con alto contenido de cacao. Tableta de 100g.",
     "price": 2500,
     "stock": 40,
-    "image": "https://example.com/chocolate-amargo.jpg",
-    "categoryId": 4
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Chocolate+Amargo", // Reemplazado
+    "categoryId": 2
   },
   {
     "name": "Mermelada de Frutos Rojos Sin Azúcar",
     "description": "Mermelada elaborada con edulcorantes naturales, sin azúcar. Frasco de 250g.",
     "price": 2200,
     "stock": 35,
-    "image": "https://example.com/mermelada-frutos-rojos.jpg",
-    "categoryId": 5
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Mermelada+FR", 
+    "categoryId": 2
   },
   {
     "name": "Pan Integral Sin Gluten",
     "description": "Pan especial para diabéticos, bajo índice glucémico y sin gluten. Paquete de 400g.",
     "price": 2800,
     "stock": 20,
-    "image": "https://example.com/pan-integral.jpg",
-    "categoryId": 6
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Pan+Integral", 
+    "categoryId": 2
   },
   {
     "name": "Suplemento de Cromo Picolinato",
     "description": "Complemento nutricional que ayuda al metabolismo de la glucosa. Frasco con 60 comprimidos.",
     "price": 4200,
     "stock": 15,
-    "image": "https://example.com/cromo-picolinato.jpg",
-    "categoryId": 7
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Cromo+Picolinato", 
+    "categoryId": 4
   },
   {
     "name": "Leche de Almendras Sin Azúcar",
     "description": "Bebida vegetal de almendras, sin azúcar añadido. Envase de 1 litro.",
     "price": 3200,
     "stock": 30,
-    "image": "https://example.com/leche-almendras.jpg",
-    "categoryId": 8
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Leche+Almendras", 
+    "categoryId": 2
   },
   {
     "name": "Yogur Griego Natural Sin Azúcar",
     "description": "Yogur griego alto en proteínas, sin azúcar. Pote de 200g.",
     "price": 1500,
     "stock": 45,
-    "image": "https://example.com/yogur-griego.jpg",
-    "categoryId": 9
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Yogur+Griego", 
+    "categoryId": 2
   },
   {
     "name": "Mix de Frutos Secos Sin Sal",
     "description": "Mezcla de nueces, almendras y castañas, sin sal añadida. Bolsa de 200g.",
     "price": 3800,
     "stock": 25,
-    "image": "https://example.com/frutos-secos.jpg",
-    "categoryId": 10
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Frutos+Secos", 
+    "categoryId": 2
   },
   {
     "name": "Cereal Integral Sin Azúcar",
     "description": "Cereal de desayuno alto en fibra, sin azúcar añadido. Paquete de 500g.",
     "price": 2900,
     "stock": 30,
-    "image": "https://example.com/cereal-integral.jpg",
-    "categoryId": 11
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Cereal+Integral", 
+    "categoryId": 2
   },
   {
     "name": "Pasta de Maní Sin Azúcar",
     "description": "Crema de maní 100% natural, sin azúcar ni aditivos. Frasco de 250g.",
     "price": 3400,
     "stock": 20,
-    "image": "https://example.com/pasta-mani.jpg",
-    "categoryId": 12
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Pasta+Mani", 
+    "categoryId": 2
   },
   {
     "name": "Suplemento de Canela",
     "description": "Cápsulas de canela que ayudan a regular los niveles de glucosa. Frasco con 60 cápsulas.",
     "price": 4100,
     "stock": 18,
-    "image": "https://example.com/canela-capsulas.jpg",
-    "categoryId": 13
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Canela+Suplemento", 
+    "categoryId": 4
   },
   {
     "name": "Agua Saborizada Sin Azúcar",
     "description": "Bebida refrescante con sabores naturales, sin azúcar ni calorías. Pack de 6 botellas de 500ml.",
     "price": 2700,
     "stock": 40,
-    "image": "https://example.com/agua-saborizada.jpg",
-    "categoryId": 14
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Agua+Saborizada", 
+    "categoryId": 2
   },
   {
     "name": "Gelatina Light Sin Azúcar",
     "description": "Gelatina con edulcorantes naturales, sabor a frutilla. Caja con 4 sobres.",
     "price": 1900,
     "stock": 50,
-    "image": "https://example.com/gelatina-light.jpg",
-    "categoryId": 15
+    "image": "https://placehold.co/300x300/E2E8F0/1A202C?text=Gelatina+Light", 
+    "categoryId": 2
   }
 ];

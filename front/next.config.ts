@@ -3,8 +3,8 @@ const nextConfig = {
   images: {
     domains: [
       'ik.imagekit.io',
-      'example.com',
-      'placehold.co'
+      'placehold.co',
+      'i.imgur.com'
     ],
   },
 };

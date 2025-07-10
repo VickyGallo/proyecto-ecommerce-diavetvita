@@ -1,32 +1,16 @@
-import React from "react"
-import FooterItem from './FooterItem';
+import React from 'react';
 
-const Footer = () => {
-    return (
-        <footer className="bg-white rounded-lg shadow-sm m-4 dark:bg-primary-800">
-    <div className="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-      <span className="text-sm text-primary-500 sm:text-center dark:text-primary-400">
-        © 2025 {""} 
-        <a href="https://diabetvita.com/" className="hover:underline">DiabetVita</a>
-    </span>
-    <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-primary-500 dark:text-primary-400 sm:mt-0">
-        <li>
-            <FooterItem href="/" label="INICIO" />
-        </li>
-        <li className="ml-4">
-            <FooterItem href="/productos" label="PRODUCTOS" />
-        </li>
-        <li className="ml-4">
-            <FooterItem href="/recetas" label="RECETAS" />
-        </li>
-        <li className="ml-4"> 
-            <FooterItem href="/contacto" label="CONTACTO" />
-        </li>
-    </ul>
-    </div>
-</footer>
-
-    )
+export default function Footer() {
+  return (
+    <footer className="bg-gray-800 dark:bg-gray-900 text-white p-6 mt-auto shadow-inner">
+      <div className="container mx-auto text-center text-gray-400">
+        <p>&copy; {new Date().getFullYear()} Mi Tienda Online. Todos los derechos reservados.</p>
+        <div className="flex justify-center space-x-4 mt-2">
+          <a href="#" className="hover:text-white transition duration-200">Privacidad</a>
+          <a href="#" className="hover:text-white transition duration-200">Términos</a>
+          <a href="#" className="hover:text-white transition duration-200">Contacto</a>
+        </div>
+      </div>
+    </footer>
+  );
 }
-
-export default Footer;

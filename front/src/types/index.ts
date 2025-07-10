@@ -1,3 +1,5 @@
+import { promises } from "dns";
+
 interface ICategory {
     id: number;
     name: string;
@@ -38,6 +40,8 @@ interface IUser {
     orders: IOrder[];
 }
 
+type Params<T> = Promise<T>;
+type searchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 // TODO: LLEVAR AL SERV FETCH AL MOMENTO D IMPLEMENTAR
 

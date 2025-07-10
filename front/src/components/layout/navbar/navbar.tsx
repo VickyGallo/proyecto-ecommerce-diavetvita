@@ -1,105 +1,128 @@
-"use client"; // sirve p/ convertir el arch. en un componente de REACT puro, p/ poder usar hooks (useState, etc) 
+"use client";
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation'; 
 import { FaSearch, FaShoppingCart, FaFacebookF, FaInstagram, FaBars, FaTimes } from 'react-icons/fa';
-import { TbPencilHeart } from "react-icons/tb"; 
-import NavItem from './nav-item'; 
+import { TbPencilHeart } from 'react-icons/tb';
+import NavItem from './nav-item';
+import { NavLinks } from '@/constants/navLinks';
+import { routes } from '@/routes';
 
+interface NavbarProps {
+  hideAuthAndSearch?: boolean;
+}
 
-const Navbar: React.FC = () => {
+const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-  // Función para vista del celu
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  const filteredNavLinks = hideAuthAndSearch
+    ? NavLinks.filter(link =>
+        link.href !== routes.profile &&
+        link.href !== routes.login &&
+        link.href !== routes.register &&
+        link.href !== routes.cart
+      )
+    : NavLinks;
+
   return (
-    <nav className="bg-white shadow-sm font-['Lato']">
-      <div className="bg-primary-100 py-2 text-sm border-b border-primary-200">
-        <div className="container mx-auto px-4 flex justify-between items-center">
-          {/* En estos casos uso <a> porque no son navegación interna de la app,
-              son los enlases de las redes sociales (externos a la app) */}
-          <div className="flex space-x-4">
-            <a href="#" className="text-primary-700 hover:text-[#DAA03D] transition-colors duration-200">Crear cuenta</a>
-            <span className="text-primary-400">|</span>
-            <a href="#" className="text-primary-700 hover:text-[#DAA03D] transition-colors duration-200">Iniciar sesión</a>
-          </div>
-          <div className="hidden md:flex items-center space-x-6">
-            <NavItem href="/buscar" label={
-              <>
-                <FaSearch className="inline-block mr-1" />
-                <span>Buscar</span>
-              </>
-            } />
-            <NavItem href="/carrito" label={
-              <>
-                <FaShoppingCart className="inline-block mr-1" />
-                <span>0 - $0.00</span>
-              </>
-            } />
-            <span className="text-primary-400">|</span>
-            <a href="#" className="text-primary-700 hover:text-[#DAA03D] transition-colors duration-200">
-              <FaFacebookF />
-            </a>
-            <a href="#" className="text-primary-700 hover:text-[#DAA03D] transition-colors duration-200">
-              <FaInstagram />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between relative">
-        <div className="flex items-center space-x-2">
-          <TbPencilHeart className="text-[#3d160b] text-4xl" />
-          <span className="text-[#3d160b] text-3xl font-bold font-['Source Code Pro']">DIABETVITA</span>
-        </div>
-
-        <div className="flex items-center space-x-4 md:hidden">
-          <button onClick={toggleMobileMenu} className="text-primary-700 hover:text-[#DAA03D] focus:outline-none">
-            {isMobileMenuOpen ? <FaTimes className="text-2xl" /> : <FaBars className="text-2xl" />}
-          </button>
-           <NavItem href="/buscar" label={<FaSearch className="text-xl" />} />
-          <NavItem href="/carrito" label={<FaShoppingCart className="text-xl" />} />
-        </div>
-      </div>
-
-      <div className="border-t border-primary-200 py-4">
-        <div className="container mx-auto px-4">
-          <div className="hidden md:flex justify-center space-x-8 text-lg">
-            <NavItem href="/" label="INICIO" />
-            <div className="relative group">
-              <NavItem href="/productos" label="PRODUCTOS" />
-              <span className="ml-1 text-primary-800">&#9660;</span>
-              <div className="absolute left-0 mt-2 w-48 bg-white border border-primary-200 rounded-md shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible transition-opacity duration-300 invisible z-10">
-                <NavItem href="/productos/monitores" label="Monitores de Glucosa" />
-                <NavItem href="/productos/tiras" label="Tiras Reactivas" />
-                <NavItem href="/productos/bombas" label="Bombas de Insulina" />
-                <NavItem href="/productos/suplementos" label="Suplementos" />
-              </div>
-            </div>
-            <NavItem href="/recetas" label="RECETAS" />
-            <NavItem href="/contacto" label="CONTACTO" />
-          </div>
-          {isMobileMenuOpen && (
-            <div className="md:hidden flex flex-col space-y-4 mt-4">
-              <NavItem href="/" label="INICIO" />
-              <div className="relative">
-                <NavItem href="/productos" label="PRODUCTOS" />
-                <span className="ml-1 text-primary-800">&#9660;</span>
-                 <div className="flex flex-col text-center">
-                  <NavItem href="/productos/monitores" label="Monitores de Glucosa" />
-                  <NavItem href="/productos/tiras" label="Tiras Reactivas" />
-                  <NavItem href="/productos/bombas" label="Bombas de Insulina" />
-                  <NavItem href="/productos/suplementos" label="Suplementos" />
-                </div>
-              </div>
-              <NavItem href="/recetas" label="RECETAS" />
-              <NavItem href="/contacto" label="CONTACTO" />
-            </div>
+    <nav className="bg-primary-800 text-white p-4 shadow-md sticky top-0 z-50">
+      <div className="bg-primary-900 py-2 text-sm border-b border-primary-700 hidden md:flex justify-end pr-4">
+        <div className="flex items-center space-x-4">
+          {!hideAuthAndSearch && (
+            <>
+              <Link href={routes.register} passHref>
+                <span className="text-secondary-200 hover:text-white transition duration-200 cursor-pointer">
+                  Crear cuenta
+                </span>
+              </Link>
+              <Link href={routes.login} passHref>
+                <span className="text-secondary-200 hover:text-white transition duration-200 cursor-pointer">
+                  Iniciar sesión
+                </span>
+              </Link>
+            </>
           )}
+          
+          <div className="flex items-center space-x-4 ml-6">
+            {!hideAuthAndSearch && (
+              <>
+                <FaSearch className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+                <Link href={routes.cart} passHref>
+                  <FaShoppingCart className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+                </Link>
+              </>
+            )}
+            <FaFacebookF className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+            <FaInstagram className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+          </div>
         </div>
       </div>
+
+      <div className="container mx-auto flex justify-between items-center py-2">
+        {/* Logo */}
+        <Link href={routes.home} passHref>
+          <span className="text-white text-3xl font-bold cursor-pointer flex items-center">
+            <TbPencilHeart className="mr-2 text-primary-300" />
+            DIABETVITA
+          </span>
+        </Link>
+
+        <div className="hidden md:flex space-x-6 text-lg">
+          {filteredNavLinks.map((link) => (
+            <NavItem key={link.href + "movile"} href={link.href || ""} label={link.label} />
+          ))}
+        </div>
+
+        <div className="flex items-center">
+          <button onClick={toggleMobileMenu} className="text-white text-2xl focus:outline-none">
+            {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
+      </div>
+
+      {isMobileMenuOpen && (
+        <div className="md:hidden bg-secondary-700 py-4 px-4 mt-2 rounded-lg shadow-lg">
+          <div className="flex flex-col space-y-3">
+            {filteredNavLinks.map((link) => (
+              <div
+              key={link.href}
+              className="bg-primary-900 rounded-md px-4 py-2 mb-1 hover:bg-primary-700 transition-colors border border-primary-400"
+              >
+              <NavItem
+                href={link.href || ""}
+                label={link.label}
+                onClick={toggleMobileMenu}
+              />
+              </div>
+            ))}
+            {hideAuthAndSearch && (
+              <>
+                <Link href={routes.register} passHref>
+                  <span className="text-white hover:text-primary-200 text-lg transition duration-200 cursor-pointer block py-2">
+                    Crear cuenta
+                  </span>
+                </Link>
+                <Link href={routes.login} passHref>
+                  <span className="text-white hover:text-primary-200 text-lg transition duration-200 cursor-pointer block py-2">
+                    Iniciar sesión
+                  </span>
+                </Link>
+                <Link href={routes.cart} passHref>
+                  <span className="text-white hover:text-primary-200 text-lg transition duration-200 cursor-pointer block py-2">
+                    Carrito
+                  </span>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

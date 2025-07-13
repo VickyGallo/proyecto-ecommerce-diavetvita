@@ -68,8 +68,18 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
         {/* Logo */}
         <Link href={routes.home} passHref>
           <span className="text-white text-3xl font-bold cursor-pointer flex items-center">
-            <TbPencilHeart className="mr-2 text-primary-300" />
-            DIABETVITA
+            <img src="https://ik.imagekit.io/adiiqr0k8/Diabetes/Diabetvita.png?updatedAt=1752161868857"
+                      alt="Diabetvita Logo"
+                      width={80}
+                      height={80}
+                      className="mr-2"
+                      />
+<img src="https://ik.imagekit.io/adiiqr0k8/Diabetes/DiabetVita%20(1).png?updatedAt=1752165160269"
+                      alt="Diabetvita namelogo"
+                      width={150}
+                      height={150}
+                      className="mr-2"
+                      />
           </span>
         </Link>
 

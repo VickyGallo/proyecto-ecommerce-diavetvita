@@ -47,10 +47,10 @@ return (
                 fontSize: 16,
                 cursor: "pointer"
             }}
-            onClick={() => {
-                // Aquí deberías implementar la lógica para agregar al carrito
-                alert("Producto agregado al carrito");
-            }}
+            // onClick={() => {
+            //     // Aquí deberías implementar la lógica para agregar al carrito
+            //     alert("Producto agregado al carrito");
+            // }}va dellado del cliente
         >
             Agregar al carrito
         </button>

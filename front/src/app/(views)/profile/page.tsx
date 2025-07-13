@@ -59,6 +59,48 @@ const PageProfile = () => {
   ];
 
   return (
+    <div className="p-6 bg-gray-950 text-white rounded-2xl shadow-lg space-y-8">
+  {/* Info Usuario */}
+  <div className="border-b border-gray-700 pb-4">
+    <h2 className="text-3xl font-bold text-magenta mb-2">Perfil de Usuario</h2>
+    <p><span className="font-semibold text-fluor-yellow">Nombre:</span> {user.name}</p>
+    <p><span className="font-semibold text-fluor-yellow">Email:</span> {user.email}</p>
+    <p><span className="font-semibold text-fluor-yellow">Dirección:</span> {user.address}</p>
+    <p><span className="font-semibold text-fluor-yellow">Teléfono:</span> {user.phone}</p>
+    <p><span className="font-semibold text-fluor-yellow">Rol:</span> {user.role}</p>
+  </div>
+
+  {/* Pedidos */}
+  <div>
+    <h2 className="text-3xl font-bold text-magenta mb-4">Pedidos</h2>
+    {orders.map((order) => (
+      <div key={order.id} className="bg-gray-900 p-4 rounded-xl mb-6 border border-gray-700">
+        <div className="flex justify-between items-center mb-3">
+          <span className="text-fluor-yellow font-semibold">Estado:</span>
+          <span className={`px-3 py-1 rounded-full text-sm font-bold 
+            ${order.status === 'approved' ? 'bg-green-600' : 'bg-red-600'}`}>
+            {order.status}
+          </span>
+        </div>
+        <p className="text-sm text-gray-400 mb-4">Fecha: {new Date(order.date).toLocaleDateString()}</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {order.products.map((product) => (
+            <div key={product.id} className="bg-gray-800 rounded-lg p-3 shadow-md">
+              <img src={product.image} alt={product.name} className="w-full h-40 object-cover rounded-md mb-2" />
+              <h3 className="text-lg font-bold text-white">{product.name}</h3>
+              <p className="text-sm text-gray-300 mb-1">{product.description}</p>
+              <p className="text-fluor-yellow font-semibold">Precio: ${product.price.toLocaleString()}</p>
+              <p className="text-sm text-gray-400">Stock disponible: {product.stock}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+  return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-8 flex items-center justify-center">
       <div className="container mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 md:p-12 text-center">
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-6">

@@ -2,6 +2,7 @@ import React from 'react';
 import { products } from '../../../../helpers/products';
 import Link from 'next/link';
 import { ConfirmOrder } from './component/confirm_order';
+import ProductCardCart from '@/components/cards/product-card-cart';
 
 const PageCart = () => {
   // Simulando un carrito con los primeros 3 productos
@@ -19,6 +20,7 @@ const PageCart = () => {
         <p className="text-gray-500">Tu carrito está vacío.</p>
       ) : (
         <ul className="space-y-4">
+          <ProductCardCart {...cart[0]}/>
           {cart.map((product) => (
             <li
               key={product.id}

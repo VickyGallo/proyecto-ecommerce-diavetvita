@@ -12,9 +12,7 @@ const LayoutMainViews: FC<LayoutMainViewProps> = ({children}) => {
     return (
     <>
     <Navbar />
-    <Container>
-    {children}
-    </Container>
+    <Container>{children}</Container>
     <Footer />
     </>);
 };

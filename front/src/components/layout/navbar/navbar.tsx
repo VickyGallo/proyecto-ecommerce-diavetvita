@@ -1,13 +1,21 @@
 "use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation'; 
-import { FaSearch, FaShoppingCart, FaFacebookF, FaInstagram, FaBars, FaTimes } from 'react-icons/fa';
-import { TbPencilHeart } from 'react-icons/tb';
-import NavItem from './nav-item';
-import { NavLinks } from '@/constants/navLinks';
-import { routes } from '@/routes';
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  FaSearch,
+  FaShoppingCart,
+  FaFacebookF,
+  FaInstagram,
+  FaBars,
+  FaTimes,
+} from "react-icons/fa";
+import { TbPencilHeart } from "react-icons/tb";
+import NavItem from "./nav-item";
+import { NavLinks } from "@/components/layout/navbar/constants/navLinks";
+import { routes } from "@/routes";
+import { AuthNavbar } from "./auth-navbar";
 
 interface NavbarProps {
   hideAuthAndSearch?: boolean;
@@ -22,11 +30,12 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
   };
 
   const filteredNavLinks = hideAuthAndSearch
-    ? NavLinks.filter(link =>
-        link.href !== routes.profile &&
-        link.href !== routes.login &&
-        link.href !== routes.register &&
-        link.href !== routes.cart
+    ? NavLinks.filter(
+        (link) =>
+          link.href !== routes.profile &&
+          link.href !== routes.login &&
+          link.href !== routes.register &&
+          link.href !== routes.cart
       )
     : NavLinks;
 
@@ -48,7 +57,7 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
               </Link>
             </>
           )}
-          
+
           <div className="flex items-center space-x-4 ml-6">
             {!hideAuthAndSearch && (
               <>
@@ -68,29 +77,38 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
         {/* Logo */}
         <Link href={routes.home} passHref>
           <span className="text-white text-3xl font-bold cursor-pointer flex items-center">
-            <img src="https://ik.imagekit.io/adiiqr0k8/Diabetes/Diabetvita.png?updatedAt=1752161868857"
-                      alt="Diabetvita Logo"
-                      width={80}
-                      height={80}
-                      className="mr-2"
-                      />
-<img src="https://ik.imagekit.io/adiiqr0k8/Diabetes/DiabetVita%20(1).png?updatedAt=1752165160269"
-                      alt="Diabetvita namelogo"
-                      width={150}
-                      height={150}
-                      className="mr-2"
-                      />
+            <img
+              src="https://ik.imagekit.io/adiiqr0k8/Diabetes/Diabetvita.png?updatedAt=1752161868857"
+              alt="Diabetvita Logo"
+              width={80}
+              height={80}
+              className="mr-2"
+            />
+            <img
+              src="https://ik.imagekit.io/adiiqr0k8/Diabetes/DiabetVita%20(1).png?updatedAt=1752165160269"
+              alt="Diabetvita namelogo"
+              width={150}
+              height={150}
+              className="mr-2"
+            />
           </span>
         </Link>
 
         <div className="hidden md:flex space-x-6 text-lg">
           {filteredNavLinks.map((link) => (
-            <NavItem key={link.href + "movile"} href={link.href || ""} label={link.label} />
+            <NavItem
+              key={link.href + "movile"}
+              href={link.href || ""}
+              label={link.label}
+            />
           ))}
         </div>
 
         <div className="flex items-center">
-          <button onClick={toggleMobileMenu} className="text-white text-2xl focus:outline-none">
+          <button
+            onClick={toggleMobileMenu}
+            className="text-white text-2xl focus:outline-none"
+          >
             {isMobileMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
         </div>
@@ -101,14 +119,14 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
           <div className="flex flex-col space-y-3">
             {filteredNavLinks.map((link) => (
               <div
-              key={link.href}
-              className="bg-primary-900 rounded-md px-4 py-2 mb-1 hover:bg-primary-700 transition-colors border border-primary-400"
+                key={link.href}
+                className="bg-primary-900 rounded-md px-4 py-2 mb-1 hover:bg-primary-700 transition-colors border border-primary-400"
               >
-              <NavItem
-                href={link.href || ""}
-                label={link.label}
-                onClick={toggleMobileMenu}
-              />
+                <NavItem
+                  href={link.href || ""}
+                  label={link.label}
+                  onClick={toggleMobileMenu}
+                />
               </div>
             ))}
             {hideAuthAndSearch && (
@@ -131,6 +149,7 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
               </>
             )}
           </div>
+          <AuthNavbar />
         </div>
       )}
     </nav>

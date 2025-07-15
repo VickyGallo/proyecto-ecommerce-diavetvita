@@ -4,4 +4,4 @@ export const categories: ICategory[] = [
     { id: 3, name: 'Cuidado del Pie Diabético' },
     { id: 4, name: 'Accesorios y Cocina Saludable' },
     { id: 5, name: 'Suplementos y Vitaminas' },
-]
+];

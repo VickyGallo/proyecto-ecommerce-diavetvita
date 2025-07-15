@@ -40,7 +40,7 @@ const categoryLabelColor: Record<string, string>  = {
         <div className='flex-[.1] h-48'>
         <img src={image || '/images/placeholder.png'} alt={name || "Product Image"} className="w-full h-48 object-cover rounded-lg mb-4" />
         </div>
-        <div className='flex-[.8]'> 
+        <div className='flex-[.2]'> 
 <span style={{ backgroundColor: categoryLabelColor[categoryId || 1] 
 
 }}>

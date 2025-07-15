@@ -1,5 +1,3 @@
-import { promises } from "dns";
-
 interface ICategory {
     id: number;
     name: string;

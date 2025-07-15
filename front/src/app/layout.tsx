@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import '../styles/globals.css'; 
+import { ToastContainer, Zoom } from 'react-toastify'
+import { AuthProvider } from '@/context/authContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -17,7 +19,22 @@ export default function RootLayout({
   return (
     <html lang="es">
        <body className={`${inter.className}`}> 
+        <AuthProvider>
         {children}
+        </AuthProvider>
+        <ToastContainer
+        position="top-center"
+        autoClose={1800}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss={false}
+        draggable={false}
+        pauseOnHover={false}
+        theme="light"
+        transition={Zoom}
+        />
       </body>
     </html>
   );

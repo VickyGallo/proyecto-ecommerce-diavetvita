@@ -1,3 +1,4 @@
+import { Category } from "../entities/Category";
 import { Product } from "../entities/Product";
 import { ProductRepository } from "../repositories/product.repository";
 
@@ -10,4 +11,14 @@ export const checkProductExists = async (itemId: number): Promise<boolean> => {
 
 export const getProductsService = async (): Promise<Product[]> => {
   return await ProductRepository.find();
+};
+
+export const getProductsByIdService = async (id:string): Promise<Product | null > => {
+  return await ProductRepository.findOneBy({ id: Number(id)
+   });
+};
+
+export const getProductsByIdCategoryService = async (categoryId:string): Promise<Product[] > => {
+  return await ProductRepository.find({ where: { categoryId: Number(categoryId) }
+   });
 };

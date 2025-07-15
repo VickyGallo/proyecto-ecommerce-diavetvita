@@ -7,10 +7,11 @@ interface ICategory {
 }
 
 const categoriesToPreLoad: ICategory[] = [
-{ name: 'Insumos Médicos' },
-{ name: 'Alimentos sin Azúcar' },
-{ name: 'Cuidado del Pie Diabético' },
-{ name: 'Accesorios y Cocina Saludable' }
+    { name: 'Insumos Médicos' },
+    { name: 'Alimentos sin Azúcar' },
+    { name: 'Cuidado del Pie Diabético' },
+    { name: 'Accesorios y Cocina Saludable' },
+    { name: 'Suplementos y Vitaminas' }, 
 ]
 
 const categoriesToPreLoad1: ICategory[] = [

@@ -41,23 +41,22 @@ export const AuthProvider = ({
     setIsAuth(false);
 
     localStorage.removeItem(AUTH_KEY);
-
-    useEffect(() => {
-      const storage = JSON.parse(localStorage.getItem(AUTH_KEY) || "{}");
-
-      console.log("storage", storage);
-
-      if (storage === undefined || !Object.keys(storage)?.length) {
-        setIsAuth(false);
-        return;
-      }
-      const storageType = storage as any;
-
-      setUser(storage?.user);
-      setToken(storage?.token);
-      setIsAuth(storageType?.login);
-    }, []);
   };
+  useEffect(() => {
+    const storage = JSON.parse(localStorage.getItem(AUTH_KEY) || "{}");
+
+    console.log("storage", storage);
+
+    if (storage === undefined || !Object.keys(storage)?.length) {
+      setIsAuth(false);
+      return;
+    }
+    const storageType = storage as any;
+
+    setUser(storage?.user);
+    setToken(storage?.token);
+    setIsAuth(storageType?.login);
+  }, []);
 
   return (
     <AuthContext.Provider

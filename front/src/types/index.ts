@@ -1,7 +1,7 @@
 interface ICategory {
-    id: number;
-    name: string;
-    products: IProduct[];
+  id: number;
+  name: string;
+  products: IProduct[];
 }
 
 interface IOrder {
@@ -24,18 +24,18 @@ interface IProduct {
 }
 
 enum eRole {
-    ADMIN = "admin",
-    USER = "user"
+  ADMIN = "admin",
+  USER = "user",
 }
 
 interface IUser {
-    id: number;
-    name: string;
-    email: string;
-    address: string;
-    phone: string;
-    role: eRole;
-    orders: IOrder[];
+  id: number;
+  name: string;
+  email: string;
+  address: string;
+  phone: string;
+  role: eRole;
+  orders: IOrder[];
 }
 
 type Params<T> = Promise<T>;
@@ -43,20 +43,23 @@ type searchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 // TODO: LLEVAR AL SERV FETCH AL MOMENTO D IMPLEMENTAR
 
-interface CreateOrderDto { //POST
+interface CreateOrderDto {
+  //POST
   userId: number;
   products: number[];
 }
 
-interface LoginUserDto { //POST
-    email: string
-    password: string
+interface LoginUserDto {
+  //POST
+  email: string;
+  password: string;
 }
 
-interface RegisterUserDto { //POST
-    name: string
-    email: string
-    password: string
-    address: string
-    phone: string
+interface RegisterUserDto {
+  //POST
+  name: string;
+  email: string;
+  password: string;
+  address: string;
+  phone: string;
 }

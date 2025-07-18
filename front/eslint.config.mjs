@@ -11,7 +11,9 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  {"eslint@typescript-eslint/no-unused-vars":"warn"}
+  { "eslint@typescript-eslint/no-unused-vars": "warn" },
+  {"eslint@typescript-eslint/react/no-children-prop" : "warn"}
+  
 ];
 
 export default eslintConfig;

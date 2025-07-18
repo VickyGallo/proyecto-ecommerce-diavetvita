@@ -1,5 +1,6 @@
 import React from "react";
 import UserData from "./components/user-data";
+import Button from "@/components/ui/button";
 
 const PageProfile = () => {
   // const user = { datos harckodeados
@@ -61,11 +62,11 @@ const PageProfile = () => {
 
   return (
     <div className="p-6 bg-primary-950 text-white rounded-2xl shadow-lg space-y-8">
-  {/* Info Usuario */}
+      {/* Info Usuario */}
 
-<UserData />
+      <UserData />
 
-  {/* <div className="border-b border-primary-700 pb-4">
+      {/* <div className="border-b border-primary-700 pb-4">
     <h2 className="text-3xl font-bold text-#3f1010 mb-2">Perfil de Usuario</h2>
     <p><span className="font-semibold text-#d88128">Nombre:</span> {user.name}</p>
     <p><span className="font-semibold text-#d88128">Email:</span> {user.email}</p>
@@ -74,35 +75,61 @@ const PageProfile = () => {
     <p><span className="font-semibold text-#d88128">Rol:</span> {user.role}</p>
   </div> */}
 
-  {/* Pedidos */}
-  <div>
-    <h2 className="text-3xl font-bold text-#3f1010 mb-4">Pedidos</h2>
-    {orders.map((order) => (
-      <div key={order.id} className="bg-primary-900 p-4 rounded-xl mb-6 border border-primary-700">
-        <div className="flex justify-between items-center mb-3">
-          <span className="text-#d88128 font-semibold">Estado:</span>
-          <span className={`px-3 py-1 rounded-full text-sm font-bold 
-            ${order.status === 'approved' ? 'bg-secondary-600' : 'bg-#c9393a-600'}`}>
-            {order.status}
-          </span>
-        </div>
-        <p className="text-sm text-primary-400 mb-4">Fecha: {new Date(order.date).toLocaleDateString()}</p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {order.products.map((product) => (
-            <div key={product.id} className="bg-primary-800 rounded-lg p-3 shadow-md">
-              <img src={product.image} alt={product.name} className="w-full h-40 object-cover rounded-md mb-2" />
-              <h3 className="text-lg font-bold text-white">{product.name}</h3>
-              <p className="text-sm text-primary-300 mb-1">{product.description}</p>
-              <p className="text-#d88128 font-semibold">Precio: ${product.price.toLocaleString()}</p>
-              <p className="text-sm text-primary-400">Stock disponible: {product.stock}</p>
+      {/* Pedidos */}
+      <div>
+        <h2 className="text-3xl font-bold text-#3f1010 mb-4">Pedidos</h2>
+        {orders.map((order) => (
+          <div
+            key={order.id}
+            className="bg-primary-900 p-4 rounded-xl mb-6 border border-primary-700"
+          >
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-#d88128 font-semibold">Estado:</span>
+              <span
+                className={`px-3 py-1 rounded-full text-sm font-bold 
+            ${
+              order.status === "approved"
+                ? "bg-secondary-600"
+                : "bg-#c9393a-600"
+            }`}
+              >
+                {order.status}
+              </span>
             </div>
-          ))}
-        </div>
+            <p className="text-sm text-primary-400 mb-4">
+              Fecha: {new Date(order.date).toLocaleDateString()}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {order.products.map((product) => (
+                <div
+                  key={product.id}
+                  className="bg-primary-800 rounded-lg p-3 shadow-md"
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-40 object-cover rounded-md mb-2"
+                  />
+                  <h3 className="text-lg font-bold text-white">
+                    {product.name}
+                  </h3>
+                  <p className="text-sm text-primary-300 mb-1">
+                    {product.description}
+                  </p>
+                  <p className="text-#d88128 font-semibold">
+                    Precio: ${product.price.toLocaleString()}
+                  </p>
+                  <p className="text-sm text-primary-400">
+                    Stock disponible: {product.stock}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
-</div>
+    </div>
   );
   return (
     <div className="min-h-screen bg-primary-100 dark:bg-primary-900 p-8 flex items-center justify-center">
@@ -122,9 +149,10 @@ const PageProfile = () => {
             <p className="text-primary-600 dark:text-primary-400">
               Edita tu información personal y de contacto.
             </p>
-            <button className="mt-4 bg-#4f503b-500 hover:bg-#4f503b-600 text-white font-bold py-2 px-6 rounded-full transition duration-300">
-              Editar Perfil
-            </button>
+            <Button 
+              label="Editar Perfil"
+            className="mt-4 bg-#4f503b-500 hover:bg-#4f503b-600 text-white font-bold py-2 px-6 rounded-full transition duration-300" 
+            />
           </div>
           <div className="bg-secondary-50 dark:bg-secondary-900 p-6 rounded-lg shadow-md">
             <h3 className="text-2xl font-semibold text-secondary-700 dark:text-secondary-300 mb-3">
@@ -205,9 +233,9 @@ const PageProfile = () => {
           <p className="text-primary-600 dark:text-primary-400">
             Revisa el historial y estado de tus compras.
           </p>
-          <button className="mt-4 bg-secondary-500 hover:bg-secondary-600 text-white font-bold py-2 px-6 rounded-full transition duration-300">
-            Ver Pedidos
-          </button>
+          <Button 
+            label="Ver Pedidos"
+           className="mt-4 bg-secondary-500 hover:bg-secondary-600 text-white font-bold py-2 px-6 rounded-full transition duration-300" />
         </div>
       </div>
     </div>

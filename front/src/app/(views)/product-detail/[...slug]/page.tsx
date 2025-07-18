@@ -52,7 +52,7 @@ export default async function Page({
       <div style={{ fontWeight: "bold", fontSize: 22, margin: "16px 0" }}>
         ${product.price}
       </div>
-      <AddCartButton />
+      <AddCartButton product={product} />
     </div>
   );
 }

@@ -1,13 +1,13 @@
 import react, { FC } from "react";
 
 interface LayoutMainAuthProps {
-    children: React.ReactNode;
-    }
+  children: React.ReactNode;
+}
 
-    const LayoutMainAuth: FC<LayoutMainAuthProps> = ({ children }) => {
-        return (
-            <div>
-                {/* <div className="flex min-h-screen">
+const LayoutMainAuth: FC<LayoutMainAuthProps> = ({ children }) => {
+  return (
+    <div>
+      {/* <div className="flex min-h-screen">
                     <div className="flex flex-1 items-center justify-center bg-#efd298">
                         <div className="w-full max-w-md p-8 rounded-lg shadow-lg">
                             {children}
@@ -21,9 +21,9 @@ interface LayoutMainAuthProps {
                         />
                     </div>
                 </div> */}
-                <div>{children}</div>
-            </div>
-        );
-    };
+      <div>{children}</div>
+    </div>
+  );
+};
 
-    export default LayoutMainAuth; 
+export default LayoutMainAuth;

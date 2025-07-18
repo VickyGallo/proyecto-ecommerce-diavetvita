@@ -27,12 +27,11 @@ const LoginForm = () => {
   const { saveUserData } = useAuthContext();
   const router = useRouter();
   const [formData, setFormData] = React.useState<LoginUserDto>({
-    // email: "",
-    // password: "",
+    email: "",
+    password: "",
 
-    password: "Maria1234",
-    email: "MLopez@test.com",
-
+    // password: "Maria1234",
+    // email: "MLopez@test.com",
   });
 
   const [errors, setErrors] = React.useState<Record<string, string>>({});
@@ -76,31 +75,22 @@ const LoginForm = () => {
     e.preventDefault();
 
     try {
-      setLoading(true);
-      const res = await postLogin(formData);
+    setLoading(true);
+    const res = await postLogin(formData);
 
-      if (res?.errors) {
-        console.log("error", res);
-        return toast.error("Ocurrio un error al iniciar sesion");
-      }
-
-      console.log("respuesta", res.data);
-      toast.success("Inicio de sesion exitoso");
-      //guardar los datos del usuario
-      // saveUserData(res.data);
-      //guarda el token en el localstorage o cookies
-      // localStorage.setItem("token", res.data?.token);
-
-      //redireccionar a la pag inicio o dashboard
-      // setTimeout(() => {
-      //   router.push(routes.home);
-      // }, 2000);
+    if (res?.errors) {
+      return toast.error("Ocurrio un error al iniciar sesion");
+    }
+    saveUserData(res.data)
+    setTimeout(() => {
+      router.push(routes.home);
+    }, 2000);
     } catch (error: unknown) {
       alert("Ocurrio un error al iniciar sesion");
     } finally {
       setTimeout(() => {
         setLoading(false);
-      }, 2000);
+      }, 1200);
     }
   };
 
@@ -115,8 +105,7 @@ const LoginForm = () => {
         value={formData.email}
         error={errors?.email}
         onChange={handleOnChange}
-      >
-      </Input>
+      ></Input>
       <Input
         label="Contraseña"
         id="password"

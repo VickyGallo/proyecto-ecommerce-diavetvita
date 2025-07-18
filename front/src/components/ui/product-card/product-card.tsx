@@ -1,23 +1,22 @@
 "use client";
 
 import React, { FC } from "react";
-import Image from "next/image";
 import { IProduct } from "../../../../helpers/products";
 import LabelStock from "../label-stock/label-stock";
 import { useRouter } from "next/navigation";
 import { routes } from "@/routes";
 import AddCartButton from "./add-cart-button";
 
-const ProductCard: FC<Partial<IProduct>> = ({
+const ProductCard: FC<Partial<IProduct>> = (product) => {
+ const {
+  description,
   id,
   name,
-  description,
   price,
   image,
   stock,
-}) => {
+  } = product
   const router = useRouter();
-
   const handleClick = () => {
     router.push(`${routes.product_detail}/${id}/${name}`);
   };
@@ -57,7 +56,7 @@ const ProductCard: FC<Partial<IProduct>> = ({
           <span className="text-1xl font-bold text-primary-700 dark:text-white">
             ${price ? price.toFixed(2) : "0.00"}
           </span>
-          <AddCartButton />
+          <AddCartButton product={product}/>
         </div>
       </div>
     </div>

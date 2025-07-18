@@ -7,7 +7,7 @@ import Button from "@/components/ui/button";
 import { EyeIcon, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
 import { Input } from "@/components/ui/input";
-import { postLogin, postRegister } from "@/services/auth";
+import { postRegister } from "@/services/auth";
 
 const registerSchema = yup.object().shape({
   email: yup.string().email("Email inválido").required("Campo requerido"),
@@ -30,7 +30,6 @@ interface RegisterUserForm extends RegisterUserDto {
 
 const RegisterForm = () => {
   const [showPassword, setShowPassword] = React.useState(false);
-  const [ loading, setLoading ] = React.useState(false);
 
   const initialValues: RegisterUserForm = {
     // email: "",
@@ -67,8 +66,6 @@ const RegisterForm = () => {
     };
 
     try {
-      setLoading(true);
-
       const res = await postRegister(payload);
 
       if (res?.errors) {
@@ -76,13 +73,12 @@ const RegisterForm = () => {
 
         return toast.error("Ocurrió un error al registrar usuario");
       }
-      toast.success("Usuario creado con exito");
+      return toast.success("Usuario creado con exito");
     } catch (error) {
       console.error("Error al registrar usuario:", error);
+      return toast.error("Ocurrió un error al registrar usuario");
     } finally {
-      setTimeout(() => {
-        setLoading(false); // Establece el estado de carga a falso después de 2 segundos
-      }, 2000); // Retraso de 2 segundos
+        setSubmitting(false); // Establece el estado de carga a falso después de 2 segundos
     }
   };
 
@@ -131,12 +127,13 @@ const RegisterForm = () => {
               onChange={handleChange}
               onBlur={handleBlur}
               value={values.password}
-              error={errors.password && touched.password ? errors.password : ""}>
-                <div onClick={togglePasswordVisibility}>
-                  {showPassword ? <EyeOff size={14} /> : <EyeIcon size={14} />}
-                </div>
-              </Input>
-      
+              error={errors.password && touched.password ? errors.password : ""}
+            >
+              <div onClick={togglePasswordVisibility}>
+                {showPassword ? <EyeOff size={14} /> : <EyeIcon size={14} />}
+              </div>
+            </Input>
+
             <Input
               label="Confirmar contraseña"
               id="confirmPassword"
@@ -145,11 +142,16 @@ const RegisterForm = () => {
               onChange={handleChange}
               onBlur={handleBlur}
               value={values.confirmPassword}
-              error={ errors.confirmPassword && touched.confirmPassword ? errors.confirmPassword : "" }>
-                <div onClick={togglePasswordVisibility}>
-                  {showPassword ? <EyeOff size={14} /> : <EyeIcon size={14} />}
-                </div>
-              </Input>
+              error={
+                errors.confirmPassword && touched.confirmPassword
+                  ? errors.confirmPassword
+                  : ""
+              }
+            >
+              <div onClick={togglePasswordVisibility}>
+                {showPassword ? <EyeOff size={14} /> : <EyeIcon size={14} />}
+              </div>
+            </Input>
             <Input
               label="Teléfono"
               id="phone"
@@ -174,6 +176,7 @@ const RegisterForm = () => {
           <Button
             type="submit"
             disabled={isSubmitting}
+            loading={isSubmitting}
             label="Registrarse"
             className="w-full mt-4"
           />

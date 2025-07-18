@@ -1,8 +1,7 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import Image from 'next/image';
-
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 export interface ImageHeroProps {
   images: { src: string; alt?: string }[];
@@ -13,9 +12,7 @@ const ImageHero: React.FC<ImageHeroProps> = ({ images }) => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prev) =>
-        prev === images.length - 1 ? 0 : prev + 1
-      );
+      setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
     }, 5000);
 
     return () => clearInterval(interval);
@@ -27,14 +24,14 @@ const ImageHero: React.FC<ImageHeroProps> = ({ images }) => {
         <div
           key={index}
           className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-            index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+            index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
           }`}
         >
           <Image
             src={image.src}
             alt={image.alt || `Hero Image ${index + 1}`}
             fill
-            style={{ objectFit: 'cover' }}
+            style={{ objectFit: "cover" }}
             className="w-full h-full"
           />
         </div>

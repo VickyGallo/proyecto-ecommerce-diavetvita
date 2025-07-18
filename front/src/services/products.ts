@@ -42,3 +42,22 @@ export const getProductById = async (id: string): Promise<IProduct | null> => {
     return null;
   }
 };
+
+export const getProductByCategory = async (
+  categoryId: string
+): Promise<IProduct[]> => {
+  try {
+    const res = await axiosApiBack.get("/products/category" + categoryId);
+
+    if (!res.data || !Array.isArray(res.data)) {
+      console.warn("Invalid product bay category data format:", res.data);
+      return [];
+    }
+    return res.data;
+  } catch (e) {
+    if (e instanceof Error) {
+      console.warn("Error fetching product by category:", e?.message);
+    }
+    return [];
+  }
+};

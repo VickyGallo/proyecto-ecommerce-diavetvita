@@ -1,14 +1,13 @@
-import React from 'react';
+import React from "react";
 
 export default async function Page({
   params,
-  searchParams
+  searchParams,
 }: {
   params: Params<{ id: string }>;
-  searchParams: SearchParams
+  searchParams: SearchParams;
 }) {
-
   const { id } = await params;
 
-  return <div>Pagina Producto - { id }</div>
+  return <div>Pagina Producto - {id}</div>;
 }

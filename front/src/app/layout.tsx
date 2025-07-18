@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
-import '../styles/globals.css'; 
-import { ToastContainer, Zoom } from 'react-toastify'
-import { AuthProvider } from '@/context/authContext';
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "../styles/globals.css";
+import { ToastContainer, Zoom } from "react-toastify";
+import { AuthProvider } from "@/context/authContext";
+import { CartProvider } from "@/context/cartContext";
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Mi Tienda Online', 
-  description: 'Tienda de productos y artículos esenciales para diabéticos.', 
+  title: "Mi Tienda Online",
+  description: "Tienda de productos y artículos esenciales para diabéticos.",
 };
 
 export default function RootLayout({
@@ -18,22 +19,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-       <body className={`${inter.className}`}> 
+      <body className={`${inter.className}`}>
         <AuthProvider>
-        {children}
-        </AuthProvider>
+          <CartProvider>{children}</CartProvider>
+          </AuthProvider>
         <ToastContainer
-        position="top-center"
-        autoClose={1800}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss={false}
-        draggable={false}
-        pauseOnHover={false}
-        theme="light"
-        transition={Zoom}
+          position="top-center"
+          autoClose={1800}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss={false}
+          draggable={false}
+          pauseOnHover={false}
+          theme="light"
+          transition={Zoom}
         />
       </body>
     </html>

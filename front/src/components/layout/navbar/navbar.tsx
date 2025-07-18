@@ -11,9 +11,8 @@ import {
   FaBars,
   FaTimes,
 } from "react-icons/fa";
-import { TbPencilHeart } from "react-icons/tb";
 import NavItem from "./nav-item";
-import { NavLinks } from "@/components/layout/navbar/constants/navLinks";
+import { NavLinks } from "@/constants/navLinks";
 import { routes } from "@/routes";
 import { AuthNavbar } from "./auth-navbar";
 
@@ -40,35 +39,24 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
     : NavLinks;
 
   return (
-    <nav className="bg-primary-800 text-white p-4 shadow-md sticky top-0 z-50">
-      <div className="bg-primary-900 py-2 text-sm border-b border-primary-700 hidden md:flex justify-end pr-4">
+    <nav className="bg-primary-300 text-white p-4 shadow-md sticky top-0 z-50">
+      <div className="bg-primary-900 py-2 text-pretty border-b border-primary-700 hidden md:flex justify-end pr-4">
         <div className="flex items-center space-x-4">
           {!hideAuthAndSearch && (
-            <>
-              <Link href={routes.register} passHref>
-                <span className="text-secondary-200 hover:text-white transition duration-200 cursor-pointer">
-                  Crear cuenta
-                </span>
-              </Link>
-              <Link href={routes.login} passHref>
-                <span className="text-secondary-200 hover:text-white transition duration-200 cursor-pointer">
-                  Iniciar sesión
-                </span>
-              </Link>
-            </>
+            <AuthNavbar />
           )}
 
           <div className="flex items-center space-x-4 ml-6">
             {!hideAuthAndSearch && (
               <>
-                <FaSearch className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+                {/* <FaSearch className="text-primary-200 text-lg cursor-pointer hover:text-white" />
                 <Link href={routes.cart} passHref>
                   <FaShoppingCart className="text-primary-200 text-lg cursor-pointer hover:text-white" />
-                </Link>
+                </Link> */}
               </>
             )}
-            <FaFacebookF className="text-primary-200 text-lg cursor-pointer hover:text-white" />
-            <FaInstagram className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+            {/* <FaFacebookF className="text-primary-200 text-lg cursor-pointer hover:text-white" />
+            <FaInstagram className="text-primary-200 text-lg cursor-pointer hover:text-white" /> */}
           </div>
         </div>
       </div>
@@ -80,24 +68,24 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
             <img
               src="https://ik.imagekit.io/adiiqr0k8/Diabetes/Diabetvita.png?updatedAt=1752161868857"
               alt="Diabetvita Logo"
-              width={80}
-              height={80}
+              width={60}
+              height={60}
               className="mr-2"
             />
             <img
               src="https://ik.imagekit.io/adiiqr0k8/Diabetes/DiabetVita%20(1).png?updatedAt=1752165160269"
               alt="Diabetvita namelogo"
-              width={150}
-              height={150}
+              width={100}
+              height={100}
               className="mr-2"
             />
           </span>
         </Link>
 
         <div className="hidden md:flex space-x-6 text-lg">
-          {filteredNavLinks.map((link) => (
+          {filteredNavLinks.map((link, idx) => (
             <NavItem
-              key={link.href + "movile"}
+              key={link.href + "movile" + idx}
               href={link.href || ""}
               label={link.label}
             />
@@ -125,7 +113,6 @@ const Navbar: React.FC<NavbarProps> = ({ hideAuthAndSearch = false }) => {
                 <NavItem
                   href={link.href || ""}
                   label={link.label}
-                  onClick={toggleMobileMenu}
                 />
               </div>
             ))}

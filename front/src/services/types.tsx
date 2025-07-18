@@ -1,7 +1,7 @@
 export interface LoginServiceResponse {
-    message: string;
-    data?: LoginResponse;
-    errors?: any;
+  message: string;
+  data?: LoginResponse;
+  errors?: any;
 }
 
 export interface LoginResponse {
@@ -31,4 +31,3 @@ export interface LoginResponse {
 //     status: 'approved' | 'pending' | 'cancelled' | string;
 //     date: string;
 // }
-

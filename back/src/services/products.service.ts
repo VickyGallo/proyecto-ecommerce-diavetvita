@@ -13,12 +13,20 @@ export const getProductsService = async (): Promise<Product[]> => {
   return await ProductRepository.find();
 };
 
-export const getProductsByIdService = async (id:string): Promise<Product | null > => {
-  return await ProductRepository.findOneBy({ id: Number(id)
-   });
+export const getProductsByIdService = async (
+  id: string
+): Promise<Product | null> => {
+  return await ProductRepository.findOneBy({ id: Number(id) });
 };
 
-export const getProductsByIdCategoryService = async (categoryId:string): Promise<Product[] > => {
-  return await ProductRepository.find({ where: { categoryId: Number(categoryId) }
-   });
+export const getProductsByIdCategoryService = async (
+  categoryId: string
+): Promise<Product[]> => {
+  if (categoryId === "all") {
+    return getProductsService();
+  }
+
+  return await ProductRepository.find({
+    where: { categoryId: Number(categoryId) },
+  });
 };

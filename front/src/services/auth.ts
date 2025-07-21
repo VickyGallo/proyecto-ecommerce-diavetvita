@@ -1,7 +1,7 @@
 "use server";
 
 import axios from "axios";
-import { LoginServiceResponse } from "./types";
+import { LoginServiceResponse } from "./utils/types";
 
 const axiosApiBack = axios.create({
   baseURL: process.env.API_URL, //http://localhost:3002/

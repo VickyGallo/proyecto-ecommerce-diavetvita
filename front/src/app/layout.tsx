@@ -4,6 +4,8 @@ import "../styles/globals.css";
 import { ToastContainer, Zoom } from "react-toastify";
 import { AuthProvider } from "@/context/authContext";
 import { CartProvider } from "@/context/cartContext";
+import GlobalHook from "@/components/layout/global-hook";
+import RoutesPrivacy from "../../hook/useRoutesPrivacy/routes-privacy";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -21,7 +23,11 @@ export default function RootLayout({
     <html lang="es">
       <body className={`${inter.className}`}>
         <AuthProvider>
-          <CartProvider>{children}</CartProvider>
+          <CartProvider>
+            <RoutesPrivacy>
+            {children}
+            </RoutesPrivacy>
+            </CartProvider>
           </AuthProvider>
         <ToastContainer
           position="top-center"

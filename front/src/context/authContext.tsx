@@ -1,6 +1,6 @@
 "use client";
 
-import { LoginResponse } from "@/services/types";
+import { LoginResponse } from "@/services/utils/types";
 import { createContext, JSX, useContext, useEffect, useState } from "react";
 
 type AuthContextType = {
@@ -49,6 +49,7 @@ export const AuthProvider = ({
 
     if (storage === undefined || !Object.keys(storage)?.length) {
       setIsAuth(false);
+      setToken("");
       return;
     }
     const storageType = storage as any;

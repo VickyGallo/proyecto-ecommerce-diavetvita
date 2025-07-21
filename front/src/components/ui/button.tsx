@@ -29,7 +29,7 @@ const Button: FC<ButtonsProps> = ({
       {...props}
       className={cs(
         buttonVariants[variant] || buttonVariants.primary,
-        "disabled: cursor-not-allowed hover:bg-transparent hover:text-primary-700",
+        "disabled: hover:bg-transparent hover:text-primary-700",
         className
       )}
     >

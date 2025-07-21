@@ -8,6 +8,7 @@ import { EyeIcon, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
 import { Input } from "@/components/ui/input";
 import { postRegister } from "@/services/auth";
+import { useRouter } from "next/navigation";
 
 const registerSchema = yup.object().shape({
   email: yup.string().email("Email inválido").required("Campo requerido"),
@@ -29,6 +30,7 @@ interface RegisterUserForm extends RegisterUserDto {
 }
 
 const RegisterForm = () => {
+  const router = useRouter();
   const [showPassword, setShowPassword] = React.useState(false);
 
   const initialValues: RegisterUserForm = {
@@ -73,7 +75,8 @@ const RegisterForm = () => {
 
         return toast.error("Ocurrió un error al registrar usuario");
       }
-      return toast.success("Usuario creado con exito");
+      toast.success("Usuario creado con exito");
+router.push("/login")
     } catch (error) {
       console.error("Error al registrar usuario:", error);
       return toast.error("Ocurrió un error al registrar usuario");

@@ -79,6 +79,7 @@ export const CartProvider: FC<{ children: React.ReactNode }> = ({
   }, [cart, total]);
 
   useEffect(() => {
+  try {
     const storedCart = localStorage.getItem(CART_LOCAL_STORAGE_KEY);
     const storedTotal = localStorage.getItem(CART_TOTAL_LOCAL_STORAGE_KEY);
 
@@ -88,8 +89,12 @@ export const CartProvider: FC<{ children: React.ReactNode }> = ({
     }
 
     setCart(JSON.parse(storedCart));
-    setCart(JSON.parse(storedTotal));
-  }, []);
+    setTotal(JSON.parse(storedTotal));
+  } catch (error) {
+    console.error("Error parsing cart data:", error);
+    resetCart();
+  }
+}, []);
 
   const resetCart = () => {
     setCart([]);

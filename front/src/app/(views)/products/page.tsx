@@ -19,31 +19,30 @@ const ProductsPage = async ({
   return (
     <div style={{ display: "flex", gap: "2rem" }}>
       <aside style={{ minWidth: "200px" }}>
-        <h2 className="font-bold mb-3"> Categorias </h2>
-        <ul style={{ listStyle: "none", padding: 0 }}>
-          <li>
-            <Link href={routes.products + "?category=all"}>
-              <span className={clsx({
-                  "font-bold": "all" === category,
-                })} > Ver Todas </span> 
-            </Link>
-          </li>
-          {categories.map((curretnCategory) => (
-            <li key={category.id}>
-              <span
-                className={clsx({
-                  "font-bold": curretnCategory.id.toLocaleString === category,
-                })}
-              >
-                {curretnCategory.name}
-              </span>
-              <Link href={routes.products + "?category=${categoryId}"}>
-                <span>{category.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </aside>
+  <h2 className="font-bold mb-3">Categorías</h2>
+  <ul style={{ listStyle: "none", padding: 0 }}>
+    <li>
+      <Link href={`${routes.products}?category=all`}>
+        <span className={clsx({ "font-bold": category === "all" })}>
+          Ver Todas
+        </span>
+      </Link>
+    </li>
+    {categories.map((curretnCategory) => (
+      <li key={curretnCategory.id}>
+        <Link href={`${routes.products}?category=${curretnCategory.id}`}>
+          <span
+            className={clsx({
+              "font-bold": String(curretnCategory.id) === category,
+            })}
+          >
+            {curretnCategory.name}
+          </span>
+        </Link>
+      </li>
+    ))}
+  </ul>
+</aside>
       <main style={{ flex: 1 }}>
         <h1 className="font-bold mb-3">Products</h1>
         <ProductsList products={products} />

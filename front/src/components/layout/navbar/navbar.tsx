@@ -6,7 +6,7 @@ import { routes } from "@/routes";
 const NavBar = () => {
     return (
 
-<nav className="bg-primary-600">
+<nav className="bg-primary-300">
   <div className="flex flex-wrap items-center justify-between max-w-screen-xl p-4 mx-auto ">
     <div className="flex items-center justify-between w-full gap-4 md:w-auto">
     <a href={routes.home} className="flex items-center space-x-3 rtl:space-x-reverse">

@@ -107,19 +107,19 @@ const LoginForm = () => {
         onChange={handleOnChange}
       ></Input>
       <Input
-        label="Contraseña"
-        id="password"
-        type="text"
-        placeholder="***"
-        className="mb-4"
-        value={formData.password}
-        error={errors?.password}
-        onChange={handleOnChange}
-      >
-        <div onClick={handleShowPassword}>
-          {showPassword ? <EyeOff size={14} /> : <EyeIcon size={14} />}
-        </div>
-      </Input>
+  label="Contraseña"
+  id="password"
+  type={showPassword ? "text" : "password"}
+  placeholder="*******"
+  className="mb-4"
+  value={formData.password}
+  error={errors?.password}
+  onChange={handleOnChange}
+>
+  <div onClick={handleShowPassword} className="cursor-pointer">
+    {showPassword ? <EyeOff size={18} /> : <EyeIcon size={18} />}
+  </div>
+</Input>
       <Button
         label="Iniciar sesión"
         type="submit"

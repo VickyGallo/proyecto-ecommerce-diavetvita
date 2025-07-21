@@ -8,7 +8,6 @@ export const routes = {
   cart: "/cart",
   products: "/products",
   product_detail: "/product-detail",
-  recipes: "/recepies",
   contact: "/contact",
   search: "/search",
 };

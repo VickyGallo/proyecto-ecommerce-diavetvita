@@ -1,9 +1,7 @@
 import React from "react";
-import { products } from "../../../../../helpers/products";
 import { redirect } from "next/navigation";
 import { routes } from "@/routes";
 import { getProductById } from "@/services/products";
-import { Params } from "next/dist/server/request/params";
 import AddCartButton from "@/components/ui/product-card/add-cart-button";
 
 export default async function Page({
@@ -12,47 +10,36 @@ export default async function Page({
   params: Params<{ slug: string[] }>;
 }) {
   const { slug } = await params;
-  //   const { id, _} = slug; o...
-  const id = slug[0]; // Asignamos el primer elemento de slug a id
-
-  console.log("slug", slug);
-
-  //aca es donde simula la llamada al back y consigue el producto, para sumular se hizo un find en el array harckodeando
-  // que tenemos de productos
-  // const product = products.find((p) => p.id === Number(id));
+  const id = slug[0];
   const product = await getProductById(id);
 
-  // Si no se encuentra el producto, redirige a la página de no encontrado
-  if (!product) {
-    return redirect(routes.notFound);
-  }
+  if (!product) return redirect(routes.notFound);
 
-  //si esta todo bien, renderiza el producto
   return (
-    <div
-      style={{
-        maxWidth: 600,
-        margin: "2rem auto",
-        padding: 24,
-        border: "1px solid #eee",
-        borderRadius: 8,
-      }}
-    >
-      <h1 className="text-3xl font-extrabold text-primary-700 dark:text-white text-center mb-8">
+    <div className="max-w-4xl mx-auto p-6 bg-white dark:bg-primary-800 border border-primary-200 dark:border-primary-600 rounded-2xl shadow-sm mt-10">
+      <h1 className="text-3xl font-extrabold text-primary-900 dark:text-white text-center mb-6">
         {product.name}
       </h1>
-      {product.image && (
+
+      <div className="flex flex-col md:flex-row gap-8 items-center">
         <img
-          src={product.image}
+          src={product.image || "/images/placeholder.png"}
           alt={product.name}
-          style={{ width: "50%", marginBottom: 16 }}
+          className="w-full md:w-1/2 object-cover rounded-xl border border-primary-100 dark:border-primary-600"
         />
-      )}
-      <p style={{ fontSize: 18, color: "#555" }}>{product.description}</p>
-      <div style={{ fontWeight: "bold", fontSize: 22, margin: "16px 0" }}>
-        ${product.price}
+
+        <div className="flex-1 space-y-4">
+          <p className="text-primary-700 dark:text-primary-300 text-base">
+            {product.description}
+          </p>
+
+          <div className="text-xl font-bold text-primary-700 dark:text-white">
+            ${product.price.toFixed(2)}
+          </div>
+
+          <AddCartButton product={product} />
+        </div>
       </div>
-      <AddCartButton product={product} />
     </div>
   );
 }

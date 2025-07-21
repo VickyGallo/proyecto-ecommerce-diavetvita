@@ -52,7 +52,7 @@ export const AuthNavbar = () => {
   return (
     <div className="flex items-center space-x-4 rtl:space-x-reverse">
       <Link href={routes.cart} className="relative flex items-center">
-        <IoCartOutline className="h-5 w- text-primary-500" />
+        <IoCartOutline className="h-8 w-8 text-bold text-primary-900" />
         {Boolean(total) && (
           <span className="absolute -top-2 -right-2 bg-primary-900 text-white text.xs rounded-full px-1 py-0.25">
             {total}
@@ -63,11 +63,11 @@ export const AuthNavbar = () => {
         href={routes.profile}
         className="flex items-center space-x-2 rtl:space-x-reverse"
       >
-        <PiUserCircleDuotone className="h-8 w-8 text-primary-500" />
+        <PiUserCircleDuotone className="h-8 w-8 text-primary-900" />
         <span className="cursor-pointer font-medium">{user.name}</span>
       </Link>
       <div onClick={logout} className="cursor-pointer">
-        <IoLogOutOutline className="h-6 w-6 text-primary-500" />
+        <IoLogOutOutline className="h-6 w-6 text-primary-900" />
       </div>
     </div>
   );

@@ -24,9 +24,16 @@ const AddCartButton: FC<{ product: Partial<IProduct> }> = ({ product }) => {
 
     if (!isAuth)
         return (
-            <div>
-                <p>Por favor, <Link href={routes.login} className="text-primary">inicia sesion</Link> para agregar productos al carrito</p>
-            </div>
+            <p className="text-sm text-gray-600 dark:text-gray-300">
+  Por favor,{" "}
+  <Link
+    href={routes.login}
+    className="text-primary-600 font-semibold underline hover:text-primary-800 transition"
+  >
+    inicia sesión
+  </Link>{" "}
+  para agregar productos al carrito
+</p>
         )
 
     if (isOnCart) {

@@ -16,13 +16,13 @@ const Button: FC<ButtonsProps> = ({
 }) => {
   const buttonVariants = {
     primary:
-      "focus:outline-none text-white bg-primary-400 hover:bg-primary-500 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-primary-900",
+      "focus:outline-none text-white bg-primary-600 hover:bg-primary-500 focus:ring-4 focus:ring-primary-900 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:focus:ring-primary-900",
     secondary:
-      "text-primary-400 hover:text-white border border-primary-400 hover:bg-primary-500 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-primary-300 dark:text-primary-300 dark:hover:text-white dark:hover:bg-primary-400 dark:focus:ring-primary-900",
+      "text-primary-600 hover:text-white border border-primary-900 hover:bg-primary-500 focus:ring-4 focus:outline-none focus:ring-primary-900 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-primary-600 dark:text-primary-600 dark:hover:text-white dark:hover:bg-primary-400 dark:focus:ring-primary-900",
     tertiary:
       "text-primary-900 bg-gradient-to-r from-teal-200 to-lime-200 hover:bg-gradient-to-l hover:from-teal-200 hover:to-lime-200 focus:ring-4 focus:outline-none focus:ring-lime-200 dark:focus:ring-teal-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-primary-700 dark:text-primary-300 dark:hover:bg-primary-600 dark:hover:text-white dark:focus:ring-primary-800",
     outline:
-      "bg-transparent border border-primary-400 text-primary-400 hover:bg-primary-50 hover:text-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:border-primary-300 dark:text-primary-300 dark:hover:bg-primary-900 dark:hover:text-white dark:focus:ring-primary-900",
+      "bg-transparent border border-primary-600 text-primary-600 hover:bg-primary-50 hover:text-primary-600 focus:outline-none focus:ring-4 focus:ring-primary-200 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:border-primary-300 dark:text-primary-300 dark:hover:bg-primary-900 dark:hover:text-white dark:focus:ring-primary-900",
   };
   return (
     <button

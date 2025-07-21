@@ -19,7 +19,7 @@ const ImageHero: React.FC<ImageHeroProps> = ({ images }) => {
   }, [images.length]);
 
   return (
-    <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-lg">
+    <div className="relative w-full h-96 overflow-hidden rounded-lg shadow-lg mt-8">
       {images.map((image, index) => (
         <div
           key={index}

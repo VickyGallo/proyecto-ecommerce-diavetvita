@@ -4,12 +4,17 @@ import { useCartContext } from "@/context/cartContext";
 import React from "react";
 import ProductCartCard from "./product-cart-card";
 import { Loader } from "lucide-react";
+import { toast } from "react-toastify";
 
 const ProductsCardList = () => {
   const { cart, priceTotal } = useCartContext();
 
   if (cart === null) {
     return <Loader />;
+  }
+
+  if (cart && cart.length >= 3) {
+     toast.success("Sos un usuario destacado")
   }
 
   return (
@@ -25,9 +30,9 @@ const ProductsCardList = () => {
           </p>
         )}
       </ul>
-      <h2>Total: ${priceTotal()}</h2>
+      <h2 className="text-xl font-bold mt-6 p-4">Total: ${priceTotal()}</h2>
     </>
   );
 };
-
 export default ProductsCardList;
+ 

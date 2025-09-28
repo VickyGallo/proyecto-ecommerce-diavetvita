@@ -13,6 +13,11 @@ export const NavLinks = [
     href: routes.profile,
     label: "Perfil",
   },
+
+   {
+     label: "Producto",
+    href: routes.primer_producto,
+  },
   // {
   //   href: routes.login,
   //   label: "Iniciar Sesión",

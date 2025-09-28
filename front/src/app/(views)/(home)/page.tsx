@@ -2,6 +2,7 @@ import React from "react";
 import ImageHero from "../../../components/ImageHero";
 import ProductsList from "../(home)/components/products-list";
 import { getProducts } from "@/services/products";
+
 // import ProductsListClient from './components/products-list-client';
 
 const getData = async () => {
@@ -44,6 +45,6 @@ export default async function HomePage() {
         <ProductsList products={products} />
         {/* <ProductsListClient />  */}
       </section>
-    </div>
+      </div>
   );
 }

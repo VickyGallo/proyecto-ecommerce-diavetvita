@@ -29,7 +29,6 @@ const NavBar = () => {
     </a>
 
     </div>
-
     <AuthNavbar />
   </div>
 </nav>

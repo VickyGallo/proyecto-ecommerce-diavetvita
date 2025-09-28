@@ -6,7 +6,6 @@ interface ButtonsProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "tertiary" | "outline";
   loading?: boolean
 }
-
 const Button: FC<ButtonsProps> = ({
   label = "Button text",
   variant = "primary",
@@ -38,5 +37,4 @@ const Button: FC<ButtonsProps> = ({
     </button>
   );
 };
-
 export default Button;

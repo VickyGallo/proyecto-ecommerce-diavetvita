@@ -1,10 +1,10 @@
-interface ICategory {
+export interface ICategory {
   id: number;
   name: string;
   products: IProduct[];
 }
 
-interface IOrder {
+export interface IOrder {
   id: number;
   status: string;
   date: Date;
@@ -12,7 +12,7 @@ interface IOrder {
   products: IProduct[];
 }
 
-interface IProduct {
+export interface IProduct {
   id: number;
   name: string;
   description: string;
@@ -23,12 +23,12 @@ interface IProduct {
   // category: ICategory;
 }
 
-enum eRole {
+export enum eRole {
   ADMIN = "admin",
   USER = "user",
 }
 
-interface IUser {
+export interface IUser {
   id: number;
   name: string;
   email: string;
@@ -38,24 +38,24 @@ interface IUser {
   orders: IOrder[];
 }
 
-type Params<T> = Promise<T>;
-type searchParams = Promise<{ [key: string]: string | string[] | undefined }>;
+export type Params<T> = Promise<T>;
+export type searchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
 // TODO: LLEVAR AL SERV FETCH AL MOMENTO D IMPLEMENTAR
 
-interface CreateOrderDto {
+export interface CreateOrderDto {
   //POST
   userId: number;
   products: number[];
 }
 
-interface LoginUserDto {
+export interface LoginUserDto {
   //POST
   email: string;
   password: string;
 }
 
-interface RegisterUserDto {
+export interface RegisterUserDto {
   //POST
   name: string;
   email: string;

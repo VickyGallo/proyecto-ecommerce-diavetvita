@@ -1,5 +1,6 @@
 "use client";
 
+import PrimerProducto from "@/app/(views)/prueba/page";
 import Link from "next/link";
 import React from "react";
 
@@ -15,6 +16,7 @@ const NavItem: React.FC<NavItemProps> = ({ href, label }) => {
       className="text-primary-white hover:text-[#DAA03D] transition-colors duration-200 font-['Lato']"
     >
       {label}
+
     </Link>
   );
 };

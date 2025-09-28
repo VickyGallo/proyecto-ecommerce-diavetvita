@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { routes } from "@/routes";
 import { getProductById } from "@/services/products";
 import AddCartButton from "@/components/ui/product-card/add-cart-button";
+import { Params } from "@/types";
+
 
 export default async function Page({
   params,
